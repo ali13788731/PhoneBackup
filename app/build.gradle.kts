@@ -16,6 +16,9 @@ fun ksValue(env: String, prop: String): String? = System.getenv(env) ?: ksProps.
 val ksFile = ksValue("KEYSTORE_FILE", "storeFile")
 // TEST build without any SMS feature/permission/role: gradle ... -PnoSms=true
 val noSms = (project.findProperty("noSms") as String?) == "true"
+// TEST build without the whole-storage "deep search" (no MANAGE_EXTERNAL_STORAGE): gradle ... -PnoDeepSearch=true
+val noDeep = (project.findProperty("noDeepSearch") as String?) == "true"
+val testVariant = listOfNotNull(if (noSms) "nosms" else null, if (noDeep) "nodeep" else null).joinToString("-")
 // Cafe Bazaar RSA public key: GitHub Secret BAZAAR_RSA_KEY (or bazaarRsaKey in keystore.properties)
 val bazaarRsaKey = (ksValue("BAZAAR_RSA_KEY", "bazaarRsaKey") ?: "").filterNot { it.isWhitespace() || it == '"' }
 
@@ -26,15 +29,16 @@ android {
         applicationId = "ir.mrpc.phonebackuppro"
         minSdk = 29
         targetSdk = 34
-        versionCode = if (noSms) 6 else 5
-        versionName = if (noSms) "2.3-nosms" else "2.3"
+        versionCode = 5 + (if (noSms) 1 else 0) + (if (noDeep) 2 else 0)
+        versionName = if (testVariant.isEmpty()) "2.3" else "2.3-$testVariant"
         buildConfigField("boolean", "SMS_ENABLED", if (noSms) "false" else "true")
+        buildConfigField("boolean", "DEEP_SEARCH", if (noDeep) "false" else "true")
         // the UI is Persian (+ English fallback): drop the translations of every library
         resourceConfigurations += listOf("fa", "en")
         buildConfigField("String", "BAZAAR_RSA_KEY", "\"$bazaarRsaKey\"")
     }
-    if (noSms) {
-        sourceSets.getByName("main").manifest.srcFile("src/nosms/AndroidManifest.xml")
+    if (testVariant.isNotEmpty()) {
+        sourceSets.getByName("main").manifest.srcFile("src/variants/$testVariant/AndroidManifest.xml")
     }
     packaging {
         resources.excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")

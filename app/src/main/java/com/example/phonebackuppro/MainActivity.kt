@@ -262,7 +262,7 @@ private fun AppRoot(vm: MainViewModel, billing: BillingManager) {
                                         if (vm.plan.isPaid) saveFor = ExportRequest(Section.values().filter { BuildConfig.SMS_ENABLED || it != Section.SMS }.toSet(), null, refresh = true)
                                         else showPaywall = true
                                     },
-                                    onRestore = { sub = SUB_SCAN },
+                                    onRestore = { if (BuildConfig.DEEP_SEARCH) sub = SUB_SCAN else pickRestoreFile() },
                                     onOpen = { tab = it.tab() },
                                     onUpdate = { UpdateManager.openStore(ctx) }
                                 )
@@ -281,7 +281,7 @@ private fun AppRoot(vm: MainViewModel, billing: BillingManager) {
                                 Tab.Menu.ordinal -> MenuScreen(
                                     vm,
                                     onPlan = { sub = SUB_PLAN },
-                                    onRestore = { sub = SUB_SCAN },
+                                    onRestore = { if (BuildConfig.DEEP_SEARCH) sub = SUB_SCAN else pickRestoreFile() },
                                     onSettings = { sub = SUB_SETTINGS },
                                     onAbout = { sub = SUB_ABOUT }
                                 )

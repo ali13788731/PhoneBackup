@@ -1,11 +1,22 @@
-name: Build TEST APK without SMS (Play Protect check)
+name: Build TEST APKs (Play Protect check)
 
+# Manual run only. Builds signed test APKs with the same keystore/package as the store build:
+#   nodeep       = SMS kept, but NO whole-storage deep search (no MANAGE_EXTERNAL_STORAGE)
+#   nosms-nodeep = neither SMS nor deep search
 on:
   workflow_dispatch:
 
 jobs:
-  nosms:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: nodeep
+            flags: "-PnoDeepSearch=true"
+          - name: nosms-nodeep
+            flags: "-PnoSms=true -PnoDeepSearch=true"
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +37,7 @@ jobs:
           test -n "$KEYSTORE_BASE64" || { echo "::error::KEYSTORE_BASE64 secret is missing"; exit 1; }
           test -n "$BAZAAR_RSA_KEY" || { echo "::error::BAZAAR_RSA_KEY secret is missing"; exit 1; }
 
-      - name: Build signed FREE release APK (no SMS)
+      - name: Build signed FREE release APK (${{ matrix.name }})
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -35,11 +46,11 @@ jobs:
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
           export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
-          gradle :app:assembleFreeRelease -PnoSms=true --stacktrace
+          gradle :app:assembleFreeRelease ${{ matrix.flags }} --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PhoneBackupPro-NOSMS-test-apk
+          name: PhoneBackupPro-TEST-${{ matrix.name }}
           path: app/build/outputs/apk/free/release/*.apk
           if-no-files-found: error
