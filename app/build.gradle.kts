@@ -24,8 +24,8 @@ android {
         applicationId = "ir.mrpc.phonebackuppro"
         minSdk = 29
         targetSdk = 34
-        versionCode = 5
-        versionName = "2.3"
+        versionCode = 8
+        versionName = "2.4"
         // the UI is Persian (+ English fallback): drop the translations of every library
         resourceConfigurations += listOf("fa", "en")
         buildConfigField("String", "BAZAAR_RSA_KEY", "\"$bazaarRsaKey\"")

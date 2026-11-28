@@ -138,7 +138,6 @@ private const val SUB_NONE = 0
 private const val SUB_SETTINGS = 1
 private const val SUB_PLAN = 3
 private const val SUB_ABOUT = 4
-private const val SUB_SCAN = 5
 private const val SUB_HISTORY = 6
 
 @Composable
@@ -262,7 +261,7 @@ private fun AppRoot(vm: MainViewModel, billing: BillingManager) {
                                         if (vm.plan.isPaid) saveFor = ExportRequest(Section.values().toSet(), null, refresh = true)
                                         else showPaywall = true
                                     },
-                                    onRestore = { sub = SUB_SCAN },
+                                    onRestore = { pickRestoreFile() },
                                     onOpen = { tab = it.tab() },
                                     onUpdate = { UpdateManager.openStore(ctx) }
                                 )
@@ -281,7 +280,7 @@ private fun AppRoot(vm: MainViewModel, billing: BillingManager) {
                                 Tab.Menu.ordinal -> MenuScreen(
                                     vm,
                                     onPlan = { sub = SUB_PLAN },
-                                    onRestore = { sub = SUB_SCAN },
+                                    onRestore = { pickRestoreFile() },
                                     onSettings = { sub = SUB_SETTINGS },
                                     onAbout = { sub = SUB_ABOUT }
                                 )
@@ -312,13 +311,6 @@ private fun AppRoot(vm: MainViewModel, billing: BillingManager) {
                         }
                     ) {
                         when (key) {
-                                    SUB_SCAN -> ScanScreen(
-                                        vm,
-                                        onBack = { sub = SUB_NONE },
-                                        onPickManual = { pickRestoreFile() },
-                                        onShare = { shareFile(ctx, it) },
-                                        onLockedShare = { showPaywall = true }
-                                    )
                                     SUB_SETTINGS -> SettingsScreen(vm, onBack = { sub = SUB_NONE })
                                     SUB_PLAN -> PlanScreen(
                                         vm, billing,
