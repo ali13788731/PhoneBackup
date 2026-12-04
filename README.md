@@ -1,81 +1,87 @@
-# Phone Backup (v2)
+# Phone Backup
 
-برنامه‌ی پشتیبان‌گیری و بازیابی **مخاطبین، تماس‌ها و پیامک‌ها** — Kotlin + Jetpack Compose، فارسی و راست‌به‌چپ، با فونت وزیرمتن و تاریخ شمسی.
-طراحی شده توسط **Mr.PC**.
+**Phone Backup** is an Android application for creating and restoring local backups of contacts, call history, and SMS messages. It is developed by **Mr.PC**.
 
-## امکانات
-- اسپلش انیمیشنی: لوگو خودش را می‌کشد و زیرش «طراحی شده توسط Mr.PC» ظاهر می‌شود.
-- مخاطبین، تماس‌ها و پیامک‌ها **سه بخش کاملاً جدا** هستند (هر کدام لیست، جستجو، انتخاب و خروجی خودش را دارد).
-- «انتخاب همه» (پیش‌فرض روشن). در تماس‌ها و پیامک‌ها فیلتر: **همه / دارای سابقه / بدون سابقه (صفر)**.
-- تاریخ هر مخاطب (آخرین ویرایش) خوانده، نمایش و در فایل پشتیبان ذخیره می‌شود؛ تاریخ هر تماس و پیامک هم همین‌طور.
-- نوار پیشرفت انیمیشنی برای خروجی و بازیابی، با صفحه‌ی نتیجه.
-- بازیابی انتخابی (می‌توانید فقط مخاطبین یا فقط تماس‌ها … را برگردانید) و رد کردن موارد تکراری.
-- خروجی مخاطبین به‌صورت JSON یا VCF؛ صفحه‌ی «پشتیبان‌های ذخیره‌شده» (بازیابی/ارسال/حذف).
-- تنظیمات: تم (خودکار/روشن/تیره)، ۴ رنگ، انیمیشن، لرزش، فرمت خروجی، رد تکراری‌ها.
+- Package name: `ir.mrpc.phonebackuppro`
+- Current source version: `2.5` (versionCode `9`)
+- Minimum Android version: Android 10 (API 29)
+- Interface: Persian (RTL) with English fallback
+- Distribution: Cafe Bazaar and direct APK download
 
-## رفتار نسخه‌ی رایگان
-- امکانات پولی نمایش داده می‌شوند ولی **کم‌رنگ و قفل‌اند** (لمس ← صفحه‌ی خرید).
-- در مخاطبین/تماس‌ها/پیامک‌ها، جزئیات **مورد اول** رایگان باز است و بقیه قفل (تا کاربر بفهمد پریمیوم به چه دردی می‌خورد).
-- لیبل **FREE/PRO** بالا سمت چپ: FREE ← صفحه‌ی پلن و اشتراک؛ PRO ← صفحه‌ی «تاریخچه‌ی اشتراک».
-- فیلتر «همه / دارای سابقه / بدون سابقه» حذف شد.
+## Main features
 
-## پلن‌ها (کافه‌بازار)
-| | رایگان | پریمیوم (۲۰۰ هزار تومان) |
-|---|---|---|
-| خروجی **همه‌ی** مخاطبین، یا تماس‌ها، یا پیامک‌ها (هر بخش جدا) | ✓ (Download/PhoneBackupPro) | ✓ |
-| **پشتیبان کامل** (هر سه بخش با هم در یک فایل) | ✗ | ✓ |
-| بازیابی و فیلتر ساده (همه/دارای سابقه/صفر) | ✓ | ✓ |
-| **انتخاب دلخواه** | ✗ | ✓ |
-| **جستجو** و **فیلتر پیشرفته** | ✗ | ✓ |
-| جزئیات تماس‌ها و متن پیامک‌ها | ✗ (قفل) | ✓ |
-| **اشتراک‌گذاری** (بعد از ساخت فایل و در صفحه‌ی بازیابی) و حذف پشتیبان‌ها | ✗ | ✓ |
-| ذخیره در **هر مسیر دلخواه** | ✗ | ✓ |
+- Back up contacts, call history, and SMS messages.
+- Restore selected backup data, including contacts, call history, and SMS.
+- Create separate backups for each data category or a full backup.
+- Choose items to include where supported by the selected plan.
+- Browse, restore, share, and delete saved backup files.
+- JSON and VCF contact export options.
+- Persian interface, Jalali dates, light/dark themes, and app settings.
+- Free and premium tiers; premium purchase is integrated with Cafe Bazaar.
 
-## ساختار صفحه‌ها
-- بالا: دکمه‌ی **منو** و لوگوی برنامه (چسبیده به لبه‌ی چپ). پایین: خانه، مخاطبین، تماس‌ها، پیامک‌ها.
-- خانه: پشتیبان کامل + بازیابی، و سه بخش جدا.
-- منو: پلن و اشتراک (جزئیات خرید از بازار)، بازیابی از فایل (باز شدن مستقیم انتخابگر فایل سیستم)، تنظیمات، درباره‌ی ما.
+## Privacy and permissions
 
-## اعلان‌ها و به‌روزرسانی اجباری
-- هر `Config.REMINDER_HOURS` ساعت (پیش‌فرض ۶) برای کاربر بدون اشتراک اعلان معرفی پریمیوم نمایش داده می‌شود (در تنظیمات قابل خاموش شدن است).
-- یک فایل JSON روی هاست خودتان بگذارید و آدرسش را در `Config.UPDATE_JSON_URL` قرار دهید:
-```json
-{"latestVersionCode": 5, "minVersionCode": 3, "latestVersionName": "2.3", "notes": "بهبودها ..."}
+Phone Backup accesses contacts, call history, and SMS only for the backup and restore features selected by the user. Android permissions are requested for the relevant operations:
+
+| Permission / access | Purpose |
+|---|---|
+| Read contacts | Read contacts for backup |
+| Write contacts | Restore contacts |
+| Read SMS | Read SMS messages for backup |
+| Read call log | Read call history for backup |
+| Write call log | Restore call history where Android permits |
+| Default SMS role | Requested when required by Android for SMS restoration |
+| Notifications | Show app notifications, where permitted |
+| Cafe Bazaar billing permission | Support in-app purchases through Cafe Bazaar |
+
+The app manifest explicitly removes the Android `INTERNET` permission. Backup data is written to files selected or managed by the user on the device. A backup file is shared outside the app only when the user explicitly chooses a sharing action and destination. Payment processing is handled through Cafe Bazaar and is subject to Cafe Bazaar's own terms and privacy practices.
+
+Read the full [Privacy Policy](store/privacy-policy-fa.md).
+
+## Build variants
+
+The project defines two product flavors:
+
+- **free** — the store build; premium features remain locked until a valid Cafe Bazaar purchase is confirmed.
+- **premium** — a test build with premium features unlocked. It is for testing only and must not be distributed as the store version.
+
+Build commands (JDK 17):
+
+```bash
+gradle :app:assembleFreeDebug
+gradle :app:assembleFreeRelease
+gradle :app:assemblePremiumDebug
 ```
-  اگر `latestVersionCode` از نسخه‌ی نصب‌شده بیشتر باشد اعلان به‌روزرسانی می‌آید؛ اگر `minVersionCode` از نسخه‌ی نصب‌شده بیشتر باشد برنامه قفل می‌شود و فقط صفحه‌ی «به‌روزرسانی اجباری» (لینک بازار) را نشان می‌دهد.
 
-## قبل از انتشار در کافه‌بازار (حتماً)
-1. در پنل توسعه‌دهنده‌ی بازار محصول ۲۰۰ هزار تومانی بسازید و شناسه را در `Config.PREMIUM_SKU` بگذارید (خرید یک‌باره؛ `USE_SUBSCRIPTION=false` که الان تنظیم است. اگر اشتراک ماهانه ساختید `true` کنید).
-2. کلید RSA را در `Config.BAZAAR_RSA_KEY` بگذارید.
-3. `applicationId` اکنون `ir.mrpc.phonebackuppro` است؛ اگر خواستید تغییر دهید (باید با پکیج ثبت‌شده در بازار یکی باشد).
-4. `Config.UPDATE_JSON_URL` را تنظیم کنید.
-5. امضا: یا Android Studio (Generate Signed Bundle/APK) یا متغیرهای محیطی `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`؛ در گیت‌هاب Secrets: `KEYSTORE_BASE64` و سه مورد دیگر.
-6. تصاویر و متن‌های فروشگاه در پوشه‌ی `store/` است و در هر اجرای گیت‌هاب به‌صورت Artifact با نام `PhoneBackupPro-store-assets` کنار APK دانلود می‌شود.
-7. وضعیت پریمیوم فقط بعد از تأیید بازار ذخیره می‌شود و تا ۷ روز بدون اینترنت معتبر می‌ماند.
+The `freeRelease` task requires the Cafe Bazaar RSA key. For a signed release, configure the signing secrets described below.
 
-## دو نسخه (Build Flavor)
-| | `free` (نسخه‌ی اصلی / فروشگاه) | `premium` (نسخه‌ی تست پولی) |
-|---|---|---|
-| شناسه | `ir.mrpc.phonebackuppro` | `ir.mrpc.phonebackuppro.premium` (کنار نسخه‌ی اصلی نصب می‌شود) |
-| پریمیوم | قفل تا خرید از بازار | **همه‌ی امکانات باز**، بدون اتصال به بازار |
-| داده‌ی نمایشی | ندارد | جزئیات خرید پر + چند فایل پشتیبان نمونه در «بازیابی از فایل» (فقط نمایش؛ بازیابی نمی‌شوند) |
+## GitHub Actions release build
 
-نسخه‌ی `premium` فقط برای دیدن و تست است و نباید در بازار منتشر شود. ساخت: `gradle :app:assembleFreeDebug :app:assemblePremiumDebug`.
+The workflow at `.github/workflows/build.yml` builds the signed `freeRelease` APK and publishes it as a GitHub Release when code is pushed to `main`.
 
-## اگر موقع نصب APK گوگل «Play Protect» جلوی نصب را می‌گیرد
-برنامه مجوزهای حساس (پیامک، تماس، مدیریت فایل‌ها) دارد و APK دیباگ با کلید دیباگ امضا شده؛ Play Protect روی چنین فایل‌هایی (خارج از فروشگاه) هشدار می‌دهد. راه‌حل: روی «More details / جزئیات» بزنید و «Install anyway / نصب به هر حال»، یا موقتاً Play Store ← پروفایل ← Play Protect ← ⚙ ← «Scan apps with Play Protect» را خاموش کنید. برنامه‌ای که از کافه‌بازار نصب شود این مشکل را ندارد.
+Configure these repository Actions secrets before running the workflow:
 
-## ساخت
-Android Studio (JDK 17) یا همان workflow گیت‌هاب (`.github/workflows/build.yml`) که APK دیباگ می‌سازد.
-کتابخانه‌ی پرداخت (Poolakey) از JitPack می‌آید و در `settings.gradle.kts` اضافه شده است.
+- `KEYSTORE_BASE64` — Base64-encoded release keystore
+- `KEYSTORE_PASSWORD`
+- `KEY_ALIAS`
+- `KEY_PASSWORD`
+- `BAZAAR_RSA_KEY` — Cafe Bazaar RSA public key
 
-## نکته‌ها
-- بازیابی پیامک نیاز دارد برنامه موقتاً «پیش‌فرض پیامک» شود؛ بعدش برنامه راهنمایی می‌کند که برنامه‌ی قبلی را برگردانید.
-- گوگل‌پلی دسترسی SMS/Call Log را محدود می‌کند؛ کافه‌بازار ساده‌تر است.
-- یک سیاست حریم خصوصی منتشر کنید (برنامه مخاطبین، پیامک و تماس‌ها را می‌خواند؛ هیچ داده‌ای به اینترنت نمی‌فرستد؛ فقط فایل نسخه دریافت می‌شود).
+Keep the release keystore and its passwords backed up securely. Do not commit them to the repository. The release workflow must use the same signing key as previous store releases so Android can install updates over the existing app.
 
+The workflow attaches the APK and a SHA-256 checksum file to the GitHub Release. After the run succeeds, download the APK from the repository's **Releases** page.
 
-## نسخه‌ی واحد (full)
-دیگر دو کانال `store` و `full` وجود ندارد؛ فقط یک نسخه‌ی کامل (مخاطبین + تماس‌ها + پیامک) ساخته می‌شود.
-ساخت نسخه‌ی بازار: `gradle :app:assembleFreeRelease`
-(دسترسی `READ_SMS` و گیرنده‌های پیش‌فرض پیامک در `app/src/main/AndroidManifest.xml` هستند.)
+## Before publishing
+
+1. Verify the app's package name and version in `app/build.gradle.kts`.
+2. Test backup and restore of each supported data type on a real device.
+3. Test the Cafe Bazaar purchase flow with the correct product ID and RSA key.
+4. Review the [Privacy Policy](store/privacy-policy-fa.md) and make sure it accurately describes the released build.
+5. Upload the exact release APK to VirusTotal if a SHA-256 hash is needed for a Play Protect appeal. Use the hash of that APK, not the source ZIP or repository archive.
+
+## Important notes
+
+- Android may require the app to become the default SMS application temporarily to restore SMS. Follow the in-app instructions and restore your previous default SMS app afterward.
+- Android restrictions may limit call-log or SMS restoration depending on OS version and device manufacturer.
+- The `premium` test flavor is not the public store build.
+- A successful GitHub Actions build does not by itself mean Google Play Protect has cleared the APK.
