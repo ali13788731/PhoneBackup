@@ -57,6 +57,16 @@ jobs:
           cd release-assets
           sha256sum PhoneBackup-free-release.apk > SHA256SUMS.txt
 
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoneBackup-free-release
+          path: |
+            release-assets/PhoneBackup-free-release.apk
+            release-assets/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Read app version
         id: app_version
         run: |
@@ -72,17 +82,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.app_version.outputs.tag }}
-          name: Phone Backup v${{ steps.app_version.outputs.version }} (build ${{ github.run_number }})
-          body: |
-            Automated signed FREE release build of Phone Backup.
-
-            - Package: ir.mrpc.phonebackuppro
-            - Version: ${{ steps.app_version.outputs.version }}
-            - Build: ${{ github.run_number }}
-            - SHA-256 checksum: see SHA256SUMS.txt
-
-            Verify the APK and checksum before installing or submitting it for security review.
-          files: |
-            release-assets/PhoneBackup-free-release.apk
-            release-assets/SHA256SUMS.txt
-          fail_on_unmatched_files: true
+          name: Phone Backup
