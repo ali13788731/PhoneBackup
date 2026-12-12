@@ -348,7 +348,7 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- duplicates ----------------------------------------------------------------------------
 
-    fun setUniqueOnly(on: Boolean) {
+    fun changeUniqueOnly(on: Boolean) {
         uniqueOnly = on
         if (on) computeHidden()
     }

@@ -281,7 +281,7 @@ fun PickScreen(
                     Spacer(Modifier.weight(1f))
                     Text("فقط یک نسخه از فایل‌های تکراری", style = Ty.small, color = p.textDim)
                     Spacer(Modifier.width(6.dp))
-                    Switch(checked = lib.uniqueOnly, onCheckedChange = { lib.setUniqueOnly(it) })
+                    Switch(checked = lib.uniqueOnly, onCheckedChange = { lib.changeUniqueOnly(it) })
                 }
                 if (lib.dupBusy) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
