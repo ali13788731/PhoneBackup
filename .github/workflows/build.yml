@@ -57,6 +57,12 @@ jobs:
           cd release-assets
           sha256sum PhoneBackup-free-release.apk > SHA256SUMS.txt
 
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoneBackup-release-apk
+          path: release-assets/*
+
       - name: Read app version
         id: app_version
         run: |
