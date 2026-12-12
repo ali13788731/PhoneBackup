@@ -233,14 +233,17 @@ object Library {
 
     // ------------------------------------------------------------------------------------- duplicates
 
-    private fun sha(ctx: Context, it: PickItem): String? = try {
-        val md = MessageDigest.getInstance("SHA-256")
-        it.open(ctx)?.use { s ->
-            val buf = ByteArray(128 * 1024)
-            while (true) { val n = s.read(buf); if (n < 0) break; md.update(buf, 0, n) }
-        } ?: return null
-        md.digest().joinToString("") { b -> "%02x".format(b) }
-    } catch (_: Exception) { null }
+    private fun sha(ctx: Context, it: PickItem): String? {
+        return try {
+            val md = MessageDigest.getInstance("SHA-256")
+            val stream = it.open(ctx) ?: return null
+            stream.use { s ->
+                val buf = ByteArray(128 * 1024)
+                while (true) { val n = s.read(buf); if (n < 0) break; md.update(buf, 0, n) }
+            }
+            md.digest().joinToString("") { b -> "%02x".format(b) }
+        } catch (_: Exception) { null }
+    }
 
     /**
      * Ids of the extra copies of identical files (same size AND same SHA-256): the oldest copy of each group is kept

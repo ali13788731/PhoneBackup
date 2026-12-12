@@ -461,13 +461,15 @@ object P2P {
     private class Sink(val out: OutputStream, val uri: Uri?, val ctx: Context, val mem: ByteArrayOutputStream? = null) {
         fun finish() {
             runCatching { out.close() }
-            if (uri != null) runCatching {
-                ctx.contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+            val u = uri
+            if (u != null) runCatching {
+                ctx.contentResolver.update(u, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
             }
         }
         fun abort() {
             runCatching { out.close() }
-            if (uri != null) runCatching { ctx.contentResolver.delete(uri, null, null) }
+            val u = uri
+            if (u != null) runCatching { ctx.contentResolver.delete(u, null, null) }
         }
     }
 
